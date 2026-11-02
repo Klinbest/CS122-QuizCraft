@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Quiz Finished</h1>
+  <h2>{{ result.score }} / {{ result.total }}</h2>
+  <p>{{ result.username }}, you got {{ result.percentage() }}%.</p>
+  <p class="small">Finished: {{ result.time }}</p>
+  <a class="link-button" href="/">Try Again</a>
+  <a class="link-button secondary" href="/history">View History</a>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <p class="small">Question {{ quiz.current + 1 }} of {{ quiz.total_question() }}</p>
+  <h2>{{ question.text }}</h2>
+  <p class="small">Topic tags: {{ question.tags | join(', ') }}</p>
+  <form action="/submit" method="post">
+    {% if question.correct_answers | length > 1 %}
+      <p><strong>Select all correct answers.</strong></p>
+      {% for option in question.options %}
+        <label class="choice"><input type="checkbox" name="answers" value="{{ option }}"> {{ option }}</label>
+      {% endfor %}
+    {% else %}
+      {% for option in question.options %}
+        <label class="choice"><input type="radio" name="answers" value="{{ option }}"> {{ option }}</label>
+      {% endfor %}
+    {% endif %}
+    <button type="submit">Submit Answer</button>
+  </form>
+  {% if question.hint %}
+    <details><summary>Show hint</summary><p>{{ question.hint }}</p></details>
+  {% endif %}
+{% endblock %}

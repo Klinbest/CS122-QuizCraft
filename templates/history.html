@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Quiz History</h1>
+  {% if results %}
+    <table>
+      <tr><th>Name</th><th>Score</th><th>Percent</th><th>Date</th></tr>
+      {% for result in results %}
+      <tr><td>{{ result.username }}</td><td>{{ result.score }}/{{ result.total }}</td>
+          <td>{{ result.percentage() }}%</td><td>{{ result.time }}</td></tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No quiz results yet.</p>
+  {% endif %}
+{% endblock %}

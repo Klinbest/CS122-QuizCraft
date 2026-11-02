@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Python Quiz Practice</h1>
+  <p>Answer five Python questions. If you miss a topic, you may get extra practice questions on that topic.</p>
+  <form action="/start" method="post">
+    <label for="username">Your name (optional)</label>
+    <input id="username" type="text" name="username" placeholder="Student" maxlength="40">
+    <button type="submit">Start Quiz</button>
+  </form>
+{% endblock %}

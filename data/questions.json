@@ -1,0 +1,1147 @@
+[
+  {
+    "id": 1,
+    "category": "Python Fundamentals",
+    "text": "Which Python value is an integer?",
+    "options": [
+      "7",
+      "7.0",
+      "\"7\"",
+      "7j"
+    ],
+    "correct_answers": [
+      "7"
+    ],
+    "tags": [
+      "types"
+    ],
+    "hint": "Think about numbers without a decimal point or quotes.",
+    "explanation": "7 is an int. 7.0 is a float, \"7\" is a string, and 7j is a complex number."
+  },
+  {
+    "id": 2,
+    "category": "Python Fundamentals",
+    "text": "What is the result of type(True).__name__?",
+    "options": [
+      "bool",
+      "str",
+      "int",
+      "float"
+    ],
+    "correct_answers": [
+      "bool"
+    ],
+    "tags": [
+      "types"
+    ],
+    "hint": "Python has a dedicated type for logical truth values.",
+    "explanation": "True is an instance of the bool type."
+  },
+  {
+    "id": 3,
+    "category": "Python Fundamentals",
+    "text": "Which expression converts the string \"42\" to an integer?",
+    "options": [
+      "int(\"42\")",
+      "str(\"42\")",
+      "float(\"42\")",
+      "bool(\"42\")"
+    ],
+    "correct_answers": [
+      "int(\"42\")"
+    ],
+    "tags": [
+      "types"
+    ],
+    "hint": "Consider which built-in converts text to a whole number.",
+    "explanation": "int(\"42\") returns the integer 42. float returns a decimal number."
+  },
+  {
+    "id": 4,
+    "category": "Python Fundamentals",
+    "text": "Which of these values is a Python tuple?",
+    "options": [
+      "(1, 2)",
+      "[1, 2]",
+      "{1, 2}",
+      "{\"a\": 1}"
+    ],
+    "correct_answers": [
+      "(1, 2)"
+    ],
+    "tags": [
+      "types"
+    ],
+    "hint": "The punctuation tells you which built-in collection type is created.",
+    "explanation": "(1, 2) is a tuple. Square brackets create a list, and curly braces here create a set or a dictionary."
+  },
+  {
+    "id": 5,
+    "category": "Python Fundamentals",
+    "text": "Which method adds one item to the end of a Python list?",
+    "options": [
+      "append()",
+      "insert()",
+      "extend()",
+      "pop()"
+    ],
+    "correct_answers": [
+      "append()"
+    ],
+    "tags": [
+      "collections"
+    ],
+    "hint": "Compare methods that add, remove, or expand elements.",
+    "explanation": "append(x) adds x as a single element at the end of a list."
+  },
+  {
+    "id": 6,
+    "category": "Python Fundamentals",
+    "text": "Which Python collection stores key-value pairs?",
+    "options": [
+      "dictionary",
+      "tuple",
+      "list",
+      "set"
+    ],
+    "correct_answers": [
+      "dictionary"
+    ],
+    "tags": [
+      "collections"
+    ],
+    "hint": "Look for the data structure that supports lookups by keys.",
+    "explanation": "A dictionary stores mappings from keys to values."
+  },
+  {
+    "id": 7,
+    "category": "Python Fundamentals",
+    "text": "What is the value of [10, 20, 30][1]?",
+    "options": [
+      "20",
+      "10",
+      "30",
+      "1"
+    ],
+    "correct_answers": [
+      "20"
+    ],
+    "tags": [
+      "collections"
+    ],
+    "hint": "Python sequences use zero-based indexing.",
+    "explanation": "Index 1 refers to the second element, 20."
+  },
+  {
+    "id": 8,
+    "category": "Python Fundamentals",
+    "text": "Which collection automatically removes duplicate elements?",
+    "options": [
+      "set",
+      "list",
+      "tuple",
+      "dictionary values"
+    ],
+    "correct_answers": [
+      "set"
+    ],
+    "tags": [
+      "collections"
+    ],
+    "hint": "Think about a collection of unique members.",
+    "explanation": "A set stores distinct elements; duplicate elements are not retained."
+  },
+  {
+    "id": 9,
+    "category": "Python Fundamentals",
+    "text": "What values does list(range(3)) contain?",
+    "options": [
+      "[0, 1, 2]",
+      "[1, 2, 3]",
+      "[0, 1, 2, 3]",
+      "[3]"
+    ],
+    "correct_answers": [
+      "[0, 1, 2]"
+    ],
+    "tags": [
+      "loops"
+    ],
+    "hint": "Recall that the stopping number is excluded.",
+    "explanation": "range(3) produces 0, 1, and 2."
+  },
+  {
+    "id": 10,
+    "category": "Python Fundamentals",
+    "text": "What does break do inside a Python loop?",
+    "options": [
+      "Exits the nearest loop",
+      "Skips only the current iteration",
+      "Restarts the current loop",
+      "Exits the entire program"
+    ],
+    "correct_answers": [
+      "Exits the nearest loop"
+    ],
+    "tags": [
+      "loops"
+    ],
+    "hint": "Compare how loop-control statements affect the remaining iterations.",
+    "explanation": "break stops the innermost enclosing loop immediately."
+  },
+  {
+    "id": 11,
+    "category": "Python Fundamentals",
+    "text": "What does continue do inside a Python loop?",
+    "options": [
+      "Skips to the next iteration",
+      "Exits the loop permanently",
+      "Exits the entire program",
+      "Repeats the prior iteration"
+    ],
+    "correct_answers": [
+      "Skips to the next iteration"
+    ],
+    "tags": [
+      "loops"
+    ],
+    "hint": "Think about whether the loop continues to run afterward.",
+    "explanation": "continue skips the remainder of the current iteration and begins the next one."
+  },
+  {
+    "id": 12,
+    "category": "Python Fundamentals",
+    "text": "Which statements can iterate through elements of a Python list?",
+    "options": [
+      "for item in items:",
+      "while index < len(items):",
+      "if item in items:",
+      "def item(items):"
+    ],
+    "correct_answers": [
+      "for item in items:",
+      "while index < len(items):"
+    ],
+    "tags": [
+      "loops"
+    ],
+    "hint": "More than one control-flow construct can repeat an action.",
+    "explanation": "A for loop iterates directly; a while loop can iterate by maintaining and incrementing an index."
+  },
+  {
+    "id": 13,
+    "category": "Python Fundamentals",
+    "text": "Which keyword defines a function in Python?",
+    "options": [
+      "def",
+      "function",
+      "func",
+      "define"
+    ],
+    "correct_answers": [
+      "def"
+    ],
+    "tags": [
+      "functions"
+    ],
+    "hint": "Consider the syntax used before a function name.",
+    "explanation": "Python uses def to define functions."
+  },
+  {
+    "id": 14,
+    "category": "Python Fundamentals",
+    "text": "What is the purpose of return in a function?",
+    "options": [
+      "Send a value to the caller",
+      "Print a message automatically",
+      "Declare a global variable",
+      "Import another function"
+    ],
+    "correct_answers": [
+      "Send a value to the caller"
+    ],
+    "tags": [
+      "functions"
+    ],
+    "hint": "Distinguish producing a result from printing output.",
+    "explanation": "return finishes the function and supplies the specified value to the caller."
+  },
+  {
+    "id": 15,
+    "category": "Python Fundamentals",
+    "text": "What does a Python function return when it has no return statement?",
+    "options": [
+      "None",
+      "0",
+      "False",
+      "An empty string"
+    ],
+    "correct_answers": [
+      "None"
+    ],
+    "tags": [
+      "functions"
+    ],
+    "hint": "Look for the built-in value indicating no explicit result.",
+    "explanation": "Without an explicit return value, a Python function returns None."
+  },
+  {
+    "id": 16,
+    "category": "Python Fundamentals",
+    "text": "In greet(name=\"Lee\"), how is name=\"Lee\" passed?",
+    "options": [
+      "As a keyword argument",
+      "As a positional argument",
+      "As a class attribute",
+      "As a decorator"
+    ],
+    "correct_answers": [
+      "As a keyword argument"
+    ],
+    "tags": [
+      "functions"
+    ],
+    "hint": "The argument explicitly uses the parameter name.",
+    "explanation": "A keyword argument supplies a value using the parameter name."
+  },
+  {
+    "id": 17,
+    "category": "Python Fundamentals",
+    "text": "Which statement automatically closes an opened file when its block ends?",
+    "options": [
+      "with open(path) as f:",
+      "f = open(path)",
+      "print(open(path))",
+      "import pathlib"
+    ],
+    "correct_answers": [
+      "with open(path) as f:"
+    ],
+    "tags": [
+      "files"
+    ],
+    "hint": "Context managers help manage resources.",
+    "explanation": "The with statement closes the managed file even if an error occurs in the block."
+  },
+  {
+    "id": 18,
+    "category": "Python Fundamentals",
+    "text": "Which file mode overwrites an existing text file when opened?",
+    "options": [
+      "\"w\"",
+      "\"a\"",
+      "\"r\"",
+      "\"x\""
+    ],
+    "correct_answers": [
+      "\"w\""
+    ],
+    "tags": [
+      "files"
+    ],
+    "hint": "Think about the difference between write and append modes.",
+    "explanation": "Mode \"w\" truncates an existing file before writing."
+  },
+  {
+    "id": 19,
+    "category": "Python Fundamentals",
+    "text": "Which file mode appends text to an existing file?",
+    "options": [
+      "\"a\"",
+      "\"w\"",
+      "\"r\"",
+      "\"x\""
+    ],
+    "correct_answers": [
+      "\"a\""
+    ],
+    "tags": [
+      "files"
+    ],
+    "hint": "Consider which mode preserves existing content at the beginning.",
+    "explanation": "Mode \"a\" writes new content at the end rather than truncating the file."
+  },
+  {
+    "id": 20,
+    "category": "Python Fundamentals",
+    "text": "Which file-object method reads the entire remaining contents as text?",
+    "options": [
+      "read()",
+      "write()",
+      "close()",
+      "flush()"
+    ],
+    "correct_answers": [
+      "read()"
+    ],
+    "tags": [
+      "files"
+    ],
+    "hint": "Choose the method that retrieves data instead of modifying it.",
+    "explanation": "read() with no size argument reads all remaining contents from the file."
+  },
+  {
+    "id": 21,
+    "category": "Object-Oriented Python",
+    "text": "Which keyword starts a class definition in Python?",
+    "options": [
+      "class",
+      "object",
+      "struct",
+      "new"
+    ],
+    "correct_answers": [
+      "class"
+    ],
+    "tags": [
+      "classes"
+    ],
+    "hint": "A class provides a blueprint for instances.",
+    "explanation": "Python class definitions begin with the class keyword."
+  },
+  {
+    "id": 22,
+    "category": "Object-Oriented Python",
+    "text": "Which method is normally used to initialize instance attributes?",
+    "options": [
+      "__init__",
+      "__str__",
+      "__len__",
+      "__repr__"
+    ],
+    "correct_answers": [
+      "__init__"
+    ],
+    "tags": [
+      "classes"
+    ],
+    "hint": "This special method runs during typical instance creation.",
+    "explanation": "__init__ initializes a newly created instance."
+  },
+  {
+    "id": 23,
+    "category": "Object-Oriented Python",
+    "text": "What does self commonly refer to in an instance method?",
+    "options": [
+      "The current instance",
+      "The parent class only",
+      "The module object",
+      "The class name as a string"
+    ],
+    "correct_answers": [
+      "The current instance"
+    ],
+    "tags": [
+      "classes"
+    ],
+    "hint": "Instance methods receive an object as their first parameter.",
+    "explanation": "self is the usual name for the instance passed to an instance method."
+  },
+  {
+    "id": 24,
+    "category": "Object-Oriented Python",
+    "text": "Which syntax creates an instance of a class named Car?",
+    "options": [
+      "Car()",
+      "class Car",
+      "new Car",
+      "Car.new"
+    ],
+    "correct_answers": [
+      "Car()"
+    ],
+    "tags": [
+      "classes"
+    ],
+    "hint": "In Python, classes are callable.",
+    "explanation": "Calling Car() creates an instance using normal construction."
+  },
+  {
+    "id": 25,
+    "category": "Object-Oriented Python",
+    "text": "How can class Dog inherit from class Animal?",
+    "options": [
+      "class Dog(Animal):",
+      "class Dog -> Animal:",
+      "class Dog inherits Animal:",
+      "class Dog = Animal:"
+    ],
+    "correct_answers": [
+      "class Dog(Animal):"
+    ],
+    "tags": [
+      "inheritance"
+    ],
+    "hint": "Parent classes appear in parentheses after the subclass name.",
+    "explanation": "The syntax class Dog(Animal): makes Dog a subclass of Animal."
+  },
+  {
+    "id": 26,
+    "category": "Object-Oriented Python",
+    "text": "What is the common purpose of super() in a subclass?",
+    "options": [
+      "Call methods defined in a parent or next class in the MRO",
+      "Create a global variable",
+      "Duplicate an object",
+      "Make a method static"
+    ],
+    "correct_answers": [
+      "Call methods defined in a parent or next class in the MRO"
+    ],
+    "tags": [
+      "inheritance"
+    ],
+    "hint": "Consider method lookup along a class hierarchy.",
+    "explanation": "super() returns a proxy that delegates method resolution along the method resolution order."
+  },
+  {
+    "id": 27,
+    "category": "Object-Oriented Python",
+    "text": "What is method overriding?",
+    "options": [
+      "A subclass defines a replacement for an inherited method",
+      "A method takes multiple parameters",
+      "A class declares a variable",
+      "A class is imported twice"
+    ],
+    "correct_answers": [
+      "A subclass defines a replacement for an inherited method"
+    ],
+    "tags": [
+      "inheritance"
+    ],
+    "hint": "Compare parent and child implementations with the same method name.",
+    "explanation": "An overriding method in a subclass replaces the inherited implementation for that subclass."
+  },
+  {
+    "id": 28,
+    "category": "Object-Oriented Python",
+    "text": "What does isinstance(dog, Animal) check?",
+    "options": [
+      "Whether dog is an instance of Animal or one of its subclasses",
+      "Whether dog and Animal are identical strings",
+      "Whether Animal has no subclasses",
+      "Whether dog is a built-in function"
+    ],
+    "correct_answers": [
+      "Whether dog is an instance of Animal or one of its subclasses"
+    ],
+    "tags": [
+      "inheritance"
+    ],
+    "hint": "It tests an object against a class hierarchy.",
+    "explanation": "isinstance returns True for an instance of the specified class or its subclasses."
+  },
+  {
+    "id": 29,
+    "category": "Object-Oriented Python",
+    "text": "What does encapsulation mainly encourage?",
+    "options": [
+      "Keeping related state and behavior together",
+      "Making every variable global",
+      "Copying all methods into every class",
+      "Removing all class methods"
+    ],
+    "correct_answers": [
+      "Keeping related state and behavior together"
+    ],
+    "tags": [
+      "encapsulation"
+    ],
+    "hint": "Think about how an object organizes its own data and operations.",
+    "explanation": "Encapsulation groups related data and operations within a well-defined object interface."
+  },
+  {
+    "id": 30,
+    "category": "Object-Oriented Python",
+    "text": "What does a leading underscore in an attribute like _balance usually mean?",
+    "options": [
+      "It is intended for internal use by convention",
+      "Python makes it completely inaccessible",
+      "It is always a class method",
+      "It must be an integer"
+    ],
+    "correct_answers": [
+      "It is intended for internal use by convention"
+    ],
+    "tags": [
+      "encapsulation"
+    ],
+    "hint": "Python uses naming conventions rather than strict private access for many attributes.",
+    "explanation": "A single leading underscore signals internal use; it does not enforce private access."
+  },
+  {
+    "id": 31,
+    "category": "Object-Oriented Python",
+    "text": "What does @property let you do in Python?",
+    "options": [
+      "Access a method result using attribute syntax",
+      "Automatically create a new class",
+      "Convert a class to a dictionary",
+      "Make all variables global"
+    ],
+    "correct_answers": [
+      "Access a method result using attribute syntax"
+    ],
+    "tags": [
+      "encapsulation"
+    ],
+    "hint": "Properties provide a controlled public interface to computed state.",
+    "explanation": "@property makes a method accessible like an attribute, such as obj.area."
+  },
+  {
+    "id": 32,
+    "category": "Object-Oriented Python",
+    "text": "Which statements about a single leading underscore attribute are true?",
+    "options": [
+      "It marks internal use by convention",
+      "Code can still access it",
+      "Python always raises an error when reading it",
+      "It is automatically deleted"
+    ],
+    "correct_answers": [
+      "It marks internal use by convention",
+      "Code can still access it"
+    ],
+    "tags": [
+      "encapsulation"
+    ],
+    "hint": "Consider the difference between convention and enforced access control.",
+    "explanation": "A single underscore is a convention, not a runtime access restriction."
+  },
+  {
+    "id": 33,
+    "category": "Object-Oriented Python",
+    "text": "What does polymorphism let different classes do?",
+    "options": [
+      "Respond to the same operation in their own way",
+      "Share one object identity",
+      "Avoid all methods",
+      "Store only the same instance data"
+    ],
+    "correct_answers": [
+      "Respond to the same operation in their own way"
+    ],
+    "tags": [
+      "polymorphism"
+    ],
+    "hint": "Imagine different objects each implementing draw().",
+    "explanation": "Polymorphism allows the same operation or interface to work with objects of different types."
+  },
+  {
+    "id": 34,
+    "category": "Object-Oriented Python",
+    "text": "What is duck typing in Python?",
+    "options": [
+      "Using an object based on supported behavior rather than requiring a specific class",
+      "Converting every object into a dictionary",
+      "Forcing every class to inherit from one base",
+      "Allowing only numeric arguments"
+    ],
+    "correct_answers": [
+      "Using an object based on supported behavior rather than requiring a specific class"
+    ],
+    "tags": [
+      "polymorphism"
+    ],
+    "hint": "Think about whether a function needs a specific type or just a usable method.",
+    "explanation": "Duck typing focuses on whether an object supports the needed operations."
+  },
+  {
+    "id": 35,
+    "category": "Object-Oriented Python",
+    "text": "Which special method supports len(obj) for user-defined objects?",
+    "options": [
+      "__len__",
+      "__size__",
+      "__count__",
+      "__str__"
+    ],
+    "correct_answers": [
+      "__len__"
+    ],
+    "tags": [
+      "polymorphism"
+    ],
+    "hint": "Python maps built-in operations to special methods.",
+    "explanation": "len(obj) invokes obj.__len__() when the object defines it."
+  },
+  {
+    "id": 36,
+    "category": "Object-Oriented Python",
+    "text": "What will Python choose for obj.speak() if its subclass overrides speak()?",
+    "options": [
+      "The overriding subclass method",
+      "Always the parent method",
+      "Both methods at the same time",
+      "No method unless super() is called"
+    ],
+    "correct_answers": [
+      "The overriding subclass method"
+    ],
+    "tags": [
+      "polymorphism"
+    ],
+    "hint": "Think about method lookup starting with the instance class.",
+    "explanation": "Instance method lookup finds the overriding subclass implementation before an inherited one."
+  },
+  {
+    "id": 37,
+    "category": "Object-Oriented Python",
+    "text": "Which relationship best describes composition?",
+    "options": [
+      "A Car has an Engine",
+      "A Dog is an Animal",
+      "A Cat is a Mammal",
+      "An Intern is an Employee"
+    ],
+    "correct_answers": [
+      "A Car has an Engine"
+    ],
+    "tags": [
+      "composition"
+    ],
+    "hint": "Distinguish has-a relationships from is-a inheritance.",
+    "explanation": "Composition models an object that contains or manages other objects, such as Car containing Engine."
+  },
+  {
+    "id": 38,
+    "category": "Object-Oriented Python",
+    "text": "What does delegation mean in object-oriented code?",
+    "options": [
+      "One object forwards work to another object",
+      "Every method becomes static",
+      "An object deletes all references",
+      "A subclass must override all methods"
+    ],
+    "correct_answers": [
+      "One object forwards work to another object"
+    ],
+    "tags": [
+      "composition"
+    ],
+    "hint": "Consider how one component can use a collaborator.",
+    "explanation": "Delegation asks another object to perform an operation or responsibility."
+  },
+  {
+    "id": 39,
+    "category": "Object-Oriented Python",
+    "text": "What is a benefit of passing a collaborator to an object constructor?",
+    "options": [
+      "The collaborator can be replaced more easily",
+      "The object becomes a global variable",
+      "Inheritance becomes mandatory",
+      "The constructor cannot accept arguments"
+    ],
+    "correct_answers": [
+      "The collaborator can be replaced more easily"
+    ],
+    "tags": [
+      "composition"
+    ],
+    "hint": "Think about testing with alternate implementations.",
+    "explanation": "Constructor injection supports loose coupling and easier substitution during tests."
+  },
+  {
+    "id": 40,
+    "category": "Object-Oriented Python",
+    "text": "Which statements describe composition rather than inheritance?",
+    "options": [
+      "A House stores Room objects",
+      "A Computer contains a Processor object",
+      "A Sparrow is a Bird",
+      "A Student is a Person"
+    ],
+    "correct_answers": [
+      "A House stores Room objects",
+      "A Computer contains a Processor object"
+    ],
+    "tags": [
+      "composition"
+    ],
+    "hint": "A has-a relationship means the object contains or uses another object.",
+    "explanation": "House/Room and Computer/Processor express has-a composition, while Sparrow/Bird and Student/Person express is-a inheritance."
+  },
+  {
+    "id": 41,
+    "category": "Data & Libraries",
+    "text": "Which pandas function reads a CSV file into a DataFrame?",
+    "options": [
+      "pd.read_csv()",
+      "pd.load_csv()",
+      "pd.open_csv()",
+      "pd.from_csv()"
+    ],
+    "correct_answers": [
+      "pd.read_csv()"
+    ],
+    "tags": [
+      "pandas"
+    ],
+    "hint": "It is named after the format being read.",
+    "explanation": "pd.read_csv(path) reads tabular CSV data into a DataFrame."
+  },
+  {
+    "id": 42,
+    "category": "Data & Libraries",
+    "text": "What does df.head(3) return?",
+    "options": [
+      "The first three rows",
+      "The last three rows",
+      "The first three columns",
+      "The three largest values"
+    ],
+    "correct_answers": [
+      "The first three rows"
+    ],
+    "tags": [
+      "pandas"
+    ],
+    "hint": "This method previews the top of a table.",
+    "explanation": "DataFrame.head(3) returns the first three rows."
+  },
+  {
+    "id": 43,
+    "category": "Data & Libraries",
+    "text": "Which pandas indexer selects rows by integer position?",
+    "options": [
+      "iloc",
+      "loc",
+      "at",
+      "iat"
+    ],
+    "correct_answers": [
+      "iloc"
+    ],
+    "tags": [
+      "pandas"
+    ],
+    "hint": "Compare label-based and positional indexing.",
+    "explanation": "iloc provides integer-position-based selection for rows and columns."
+  },
+  {
+    "id": 44,
+    "category": "Data & Libraries",
+    "text": "Which pandas indexer selects rows by labels?",
+    "options": [
+      "loc",
+      "iloc",
+      "iat",
+      "shape"
+    ],
+    "correct_answers": [
+      "loc"
+    ],
+    "tags": [
+      "pandas"
+    ],
+    "hint": "It works with row and column labels.",
+    "explanation": "loc selects data by index or column labels."
+  },
+  {
+    "id": 45,
+    "category": "Data & Libraries",
+    "text": "What does df.dropna() do by default?",
+    "options": [
+      "Drops rows containing missing values",
+      "Replaces missing values with zero",
+      "Drops every column",
+      "Sorts rows alphabetically"
+    ],
+    "correct_answers": [
+      "Drops rows containing missing values"
+    ],
+    "tags": [
+      "cleaning"
+    ],
+    "hint": "This method removes entries with missing data.",
+    "explanation": "dropna() defaults to axis=0 and how=\"any\", removing rows with at least one missing value."
+  },
+  {
+    "id": 46,
+    "category": "Data & Libraries",
+    "text": "Which pandas method fills missing values with a specified replacement?",
+    "options": [
+      "fillna()",
+      "dropna()",
+      "sort_values()",
+      "rename()"
+    ],
+    "correct_answers": [
+      "fillna()"
+    ],
+    "tags": [
+      "cleaning"
+    ],
+    "hint": "Choose the operation that keeps rows while replacing missing entries.",
+    "explanation": "fillna(value) replaces missing entries with the provided value."
+  },
+  {
+    "id": 47,
+    "category": "Data & Libraries",
+    "text": "What does df.isna() produce?",
+    "options": [
+      "A Boolean mask of missing values",
+      "A copy with no missing values",
+      "A list of column names",
+      "A sorted table"
+    ],
+    "correct_answers": [
+      "A Boolean mask of missing values"
+    ],
+    "tags": [
+      "cleaning"
+    ],
+    "hint": "Think about identifying which cells are missing.",
+    "explanation": "isna() returns a Boolean value for each cell indicating whether it is missing."
+  },
+  {
+    "id": 48,
+    "category": "Data & Libraries",
+    "text": "What does df.drop_duplicates() do by default?",
+    "options": [
+      "Removes duplicate rows while keeping the first occurrence",
+      "Deletes every repeated cell",
+      "Adds a duplicate ID column",
+      "Replaces missing values"
+    ],
+    "correct_answers": [
+      "Removes duplicate rows while keeping the first occurrence"
+    ],
+    "tags": [
+      "cleaning"
+    ],
+    "hint": "This method compares entire rows by default.",
+    "explanation": "drop_duplicates() removes repeated rows, preserving the first occurrence unless otherwise specified."
+  },
+  {
+    "id": 49,
+    "category": "Data & Libraries",
+    "text": "Which expression creates a NumPy array from a list?",
+    "options": [
+      "np.array([1, 2])",
+      "np.list([1, 2])",
+      "np.data([1, 2])",
+      "np.frame([1, 2])"
+    ],
+    "correct_answers": [
+      "np.array([1, 2])"
+    ],
+    "tags": [
+      "numpy"
+    ],
+    "hint": "The type is called ndarray in NumPy.",
+    "explanation": "np.array converts the supplied sequence into a NumPy array."
+  },
+  {
+    "id": 50,
+    "category": "Data & Libraries",
+    "text": "What is np.mean([2, 4, 6])?",
+    "options": [
+      "4.0",
+      "3.0",
+      "6.0",
+      "12.0"
+    ],
+    "correct_answers": [
+      "4.0"
+    ],
+    "tags": [
+      "numpy"
+    ],
+    "hint": "The mean is the total divided by the number of values.",
+    "explanation": "(2 + 4 + 6) / 3 = 4.0."
+  },
+  {
+    "id": 51,
+    "category": "Data & Libraries",
+    "text": "What does array.shape describe?",
+    "options": [
+      "The size of each array dimension",
+      "The array element type",
+      "The sum of all values",
+      "The array file path"
+    ],
+    "correct_answers": [
+      "The size of each array dimension"
+    ],
+    "tags": [
+      "numpy"
+    ],
+    "hint": "Consider the number of rows and columns in a two-dimensional array.",
+    "explanation": "shape is a tuple containing each dimension length."
+  },
+  {
+    "id": 52,
+    "category": "Data & Libraries",
+    "text": "Which NumPy expression creates three zeros?",
+    "options": [
+      "np.zeros(3)",
+      "np.empty(3)",
+      "np.ones(3)",
+      "np.arange(3)"
+    ],
+    "correct_answers": [
+      "np.zeros(3)"
+    ],
+    "tags": [
+      "numpy"
+    ],
+    "hint": "NumPy has dedicated constructors for common initial values.",
+    "explanation": "np.zeros(3) produces an array of three zeros."
+  },
+  {
+    "id": 53,
+    "category": "Data & Libraries",
+    "text": "Which Matplotlib function draws a basic line plot?",
+    "options": [
+      "plt.plot()",
+      "plt.scatter()",
+      "plt.hist()",
+      "plt.pie()"
+    ],
+    "correct_answers": [
+      "plt.plot()"
+    ],
+    "tags": [
+      "visualization"
+    ],
+    "hint": "Use a plot that connects coordinates with lines.",
+    "explanation": "plt.plot() draws line plots by default."
+  },
+  {
+    "id": 54,
+    "category": "Data & Libraries",
+    "text": "Which Matplotlib function creates a scatter plot?",
+    "options": [
+      "plt.scatter()",
+      "plt.bar()",
+      "plt.plot()",
+      "plt.imshow()"
+    ],
+    "correct_answers": [
+      "plt.scatter()"
+    ],
+    "tags": [
+      "visualization"
+    ],
+    "hint": "Scatter plots show individual x-y points.",
+    "explanation": "plt.scatter() draws points at specified x-y coordinates."
+  },
+  {
+    "id": 55,
+    "category": "Data & Libraries",
+    "text": "Which Matplotlib function makes a bar chart?",
+    "options": [
+      "plt.bar()",
+      "plt.pie()",
+      "plt.scatter()",
+      "plt.imshow()"
+    ],
+    "correct_answers": [
+      "plt.bar()"
+    ],
+    "tags": [
+      "visualization"
+    ],
+    "hint": "Bar charts compare values across categories.",
+    "explanation": "plt.bar() creates a vertical bar chart."
+  },
+  {
+    "id": 56,
+    "category": "Data & Libraries",
+    "text": "Which Matplotlib function displays the legend for labeled plot elements?",
+    "options": [
+      "plt.legend()",
+      "plt.title()",
+      "plt.grid()",
+      "plt.xlabel()"
+    ],
+    "correct_answers": [
+      "plt.legend()"
+    ],
+    "tags": [
+      "visualization"
+    ],
+    "hint": "Think about the box identifying plotted series.",
+    "explanation": "plt.legend() displays a legend for labeled artists."
+  },
+  {
+    "id": 57,
+    "category": "Data & Libraries",
+    "text": "Which pandas method groups rows before applying summaries?",
+    "options": [
+      "groupby()",
+      "head()",
+      "sort_values()",
+      "reset_index()"
+    ],
+    "correct_answers": [
+      "groupby()"
+    ],
+    "tags": [
+      "aggregation"
+    ],
+    "hint": "This method implements split-apply-combine.",
+    "explanation": "groupby() organizes rows into groups for aggregation or transformation."
+  },
+  {
+    "id": 58,
+    "category": "Data & Libraries",
+    "text": "What does df[\"city\"].value_counts() compute?",
+    "options": [
+      "The number of occurrences of each distinct city",
+      "The number of columns in the table",
+      "The average city name length",
+      "The first value in the city column"
+    ],
+    "correct_answers": [
+      "The number of occurrences of each distinct city"
+    ],
+    "tags": [
+      "aggregation"
+    ],
+    "hint": "Look for frequency counts of categories.",
+    "explanation": "value_counts returns a Series containing counts of unique values."
+  },
+  {
+    "id": 59,
+    "category": "Data & Libraries",
+    "text": "What does df[\"price\"].sum() return?",
+    "options": [
+      "The total of nonmissing price values",
+      "The number of distinct prices",
+      "The median price",
+      "The maximum price"
+    ],
+    "correct_answers": [
+      "The total of nonmissing price values"
+    ],
+    "tags": [
+      "aggregation"
+    ],
+    "hint": "Compare sum with other aggregation methods.",
+    "explanation": "sum() adds the values and skips missing entries by default."
+  },
+  {
+    "id": 60,
+    "category": "Data & Libraries",
+    "text": "Which pandas aggregation methods can summarize a numeric column?",
+    "options": [
+      "mean()",
+      "max()",
+      "min()",
+      "rename()"
+    ],
+    "correct_answers": [
+      "mean()",
+      "max()",
+      "min()"
+    ],
+    "tags": [
+      "aggregation"
+    ],
+    "hint": "Three choices compute a statistic, while one changes a label.",
+    "explanation": "mean(), max(), and min() summarize numeric values; rename() changes labels."
+  }
+]
