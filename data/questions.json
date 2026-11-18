@@ -1143,5 +1143,765 @@
     ],
     "hint": "Three choices compute a statistic, while one changes a label.",
     "explanation": "mean(), max(), and min() summarize numeric values; rename() changes labels."
+  },
+  {
+    "id": 61,
+    "category": "Python String Operations",
+    "text": "What does the upper() method do to a string?",
+    "options": [
+      "Converts all letters to uppercase",
+      "Converts only the letters passed as arguments to uppercase",
+      "Capitalizes only the first letter",
+      "Reverses the string"
+    ],
+    "correct_answers": [
+      "Converts all letters to uppercase"
+    ],
+    "tags": [
+      "case_conversion"
+    ],
+    "hint": "Think about capital letters.",
+    "explanation": "The upper() method converts all lowercase letters in a string to uppercase."
+  },
+  {
+    "id": 62,
+    "category": "Python String Operations",
+    "text": "What is the result of 'HELLO'.lower()?",
+    "options": [
+      "HELLO",
+      "hello",
+      "Hello",
+      "hElLo"
+    ],
+    "correct_answers": [
+      "hello"
+    ],
+    "tags": [
+      "case_conversion"
+    ],
+    "hint": "The method changes uppercase letters to lowercase.",
+    "explanation": "The lower() method converts all uppercase letters to lowercase."
+  },
+  {
+    "id": 63,
+    "category": "Python String Operations",
+    "text": "What is the result of 'hello world'.title()?",
+    "options": [
+      "hello world",
+      "HELLO WORLD",
+      "Hello World",
+      "Hello world"
+    ],
+    "correct_answers": [
+      "Hello World"
+    ],
+    "tags": [
+      "case_conversion"
+    ],
+    "hint": "The first letter of each word becomes uppercase.",
+    "explanation": "The title() method capitalizes the first letter of each word."
+  },
+  {
+    "id": 64,
+    "category": "Python String Operations",
+    "text": "What is the result of 'Hello'.swapcase()?",
+    "options": [
+      "HELLO",
+      "hello",
+      "hELLO",
+      "Hello"
+    ],
+    "correct_answers": [
+      "hELLO"
+    ],
+    "tags": [
+      "case_conversion"
+    ],
+    "hint": "Uppercase letters become lowercase, and lowercase letters become uppercase.",
+    "explanation": "The swapcase() method changes the case of every letter."
+  },
+  {
+    "id": 65,
+    "category": "Python String Operations",
+    "text": "What does the replace() method do?",
+    "options": [
+      "Removes all spaces",
+      "Replaces part of a string with another value",
+      "Changes the positions of characters in a string",
+      "Replaces the string's memory location with a new memory location"
+    ],
+    "correct_answers": [
+      "Replaces part of a string with another value"
+    ],
+    "tags": [
+      "replace"
+    ],
+    "hint": "It changes specified text into different text.",
+    "explanation": "The replace() method returns a new string with the specified part replaced."
+  },
+  {
+    "id": 66,
+    "category": "Python String Operations",
+    "text": "What is the result of 'I like cats'.replace('cats', 'dogs')?",
+    "options": [
+      "I like cats",
+      "I like dogs",
+      "I dogs like",
+      "cats dogs"
+    ],
+    "correct_answers": [
+      "I like dogs"
+    ],
+    "tags": [
+      "replace"
+    ],
+    "hint": "The word 'cats' is replaced with 'dogs'.",
+    "explanation": "The replace() method changes 'cats' to 'dogs', producing 'I like dogs'."
+  },
+  {
+    "id": 67,
+    "category": "Python String Operations",
+    "text": "What is the result of 'apple'.replace('p', 'b', 1)?",
+    "options": [
+      "abble",
+      "abple",
+      "apple",
+      "abbee"
+    ],
+    "correct_answers": [
+      "abple"
+    ],
+    "tags": [
+      "replace"
+    ],
+    "hint": "The third argument shows how many occurrences are replaced.",
+    "explanation": "The first 'p' is replaced with 'b'. The second 'p' stays unchanged. Result: 'abple'."
+  },
+  {
+    "id": 68,
+    "category": "Python String Operations",
+    "text": "What is the result of 'hello world'.replace(' ', '-')?",
+    "options": [
+      "hello-world",
+      "-hello world-",
+      "helloworld",
+      "hello_world"
+    ],
+    "correct_answers": [
+      "hello-world"
+    ],
+    "tags": [
+      "replace"
+    ],
+    "hint": "The space character is replaced with a hyphen.",
+    "explanation": "The replace() method replaces the space between the words with a hyphen."
+  },
+  {
+    "id": 69,
+    "category": "Python String Operations",
+    "text": "What does the split() method do by default?",
+    "options": [
+      "Joins words together",
+      "Splits a string at whitespace",
+      "Splits a string into as many parts as the number of arguments provided",
+      "Splits a string so that every character is a separate element"
+    ],
+    "correct_answers": [
+      "Splits a string at whitespace"
+    ],
+    "tags": [
+      "split"
+    ],
+    "hint": "split() may turn a sentence into a list of words.",
+    "explanation": "By default, split() separates a string at whitespaces and returns a list."
+  },
+  {
+    "id": 70,
+    "category": "Python String Operations",
+    "text": "What is the result of 'red,blue,green'.split(',')?",
+    "options": [
+      "['red blue green']",
+      "['red', 'blue', 'green']",
+      "['red,', 'blue,', 'green']",
+      "['redbluegreen']"
+    ],
+    "correct_answers": [
+      "['red', 'blue', 'green']"
+    ],
+    "tags": [
+      "split"
+    ],
+    "hint": "The comma is a separator.",
+    "explanation": "The split(',') method separates the string at every comma and returns a list."
+  },
+  {
+    "id": 71,
+    "category": "Python String Operations",
+    "text": "What is the result of 'one two three'.split(' ', 1)?",
+    "options": [
+      "['one', 'two', 'three']",
+      "['one two', 'three']",
+      "['one', 'two three']",
+      "['onetwothree']"
+    ],
+    "correct_answers": [
+      "['one', 'two three']"
+    ],
+    "tags": [
+      "split"
+    ],
+    "hint": "The second argument shows the number of splits.",
+    "explanation": "The argument 1 shows that the string is split only once, at the first space."
+  },
+  {
+    "id": 72,
+    "category": "Python String Operations",
+    "text": "What is the result of 'A-B-C'.split('-')?",
+    "options": [
+      "['A', 'B', 'C']",
+      "['A-B', 'C']",
+      "['ABC']",
+      "['A', 'B-C']"
+    ],
+    "correct_answers": [
+      "['A', 'B', 'C']"
+    ],
+    "tags": [
+      "split"
+    ],
+    "hint": "The hyphen is a separator..",
+    "explanation": "The split('-') method separates the string at every hyphen."
+  },
+  {
+    "id": 73,
+    "category": "Python String Operations",
+    "text": "What does the strip() method do?",
+    "options": [
+      "Removes whitespace from both ends of a string",
+      "Removes all spaces inside a string",
+      "Replaces the character at a specific index position with whitespace",
+      "Splits a string into a list"
+    ],
+    "correct_answers": [
+      "Removes whitespace from both ends of a string"
+    ],
+    "tags": [
+      "whitespace"
+    ],
+    "hint": "It removes extra whitespace at the beginning and end.",
+    "explanation": "The strip() method removes whitespaces from both ends of a string but does not remove spaces between words."
+  },
+  {
+    "id": 74,
+    "category": "Python String Operations",
+    "text": "What is the result of '  hello  '.strip()?",
+    "options": [
+      "'  hello  '",
+      "'hello'",
+      "'hello  '",
+      "'  hello'"
+    ],
+    "correct_answers": [
+      "'hello'"
+    ],
+    "tags": [
+      "whitespace"
+    ],
+    "hint": "All whitespace characters are removed from both ends.",
+    "explanation": "The strip() method removes spaces before and after the word."
+  },
+  {
+    "id": 75,
+    "category": "Python String Operations",
+    "text": "What is the result of '  hello'.lstrip()?",
+    "options": [
+      "'hello'",
+      "'  hello'",
+      "'hello  '",
+      "'  hello  '"
+    ],
+    "correct_answers": [
+      "'hello'"
+    ],
+    "tags": [
+      "whitespace"
+    ],
+    "hint": "The method name starts with 'l', meaning left.",
+    "explanation": "The lstrip() method removes whitespace from the left side of a string."
+  },
+  {
+    "id": 76,
+    "category": "Python String Operations",
+    "text": "What is the result of 'hello  '.rstrip()?",
+    "options": [
+      "'hello'",
+      "' hello'",
+      "'hello  '",
+      "'  hello'"
+    ],
+    "correct_answers": [
+      "'hello'"
+    ],
+    "tags": [
+      "whitespace"
+    ],
+    "hint": "The method name starts with 'r', meaning right.",
+    "explanation": "The rstrip() method removes whitespace from the right side of a string."
+  },
+  {
+    "id": 77,
+    "category": "Python String Operations",
+    "text": "What does the find() method return when it finds a substring?",
+    "options": [
+      "The position where the first character of the substring occurs",
+      "The number of occurrences",
+      "True",
+      "The substring"
+    ],
+    "correct_answers": [
+      "The position where the first character of the substring occurs"
+    ],
+    "tags": [
+      "search"
+    ],
+    "hint": "It returns an index.",
+    "explanation": "The find() method returns the index of the first occurrence of the substring."
+  },
+  {
+    "id": 78,
+    "category": "Python String Operations",
+    "text": "What is the output of 'banana'.find('na')?",
+    "options": [
+      "12",
+      "2",
+      "01",
+      "1"
+    ],
+    "correct_answers": [
+      "2"
+    ],
+    "tags": [
+      "search"
+    ],
+    "hint": "Python string indexes start at 0.",
+    "explanation": "The first occurrence of 'na' starts at index 2."
+  },
+  {
+  "id": 79,
+  "category": "Python String Operations",
+  "text": "What does re.search() return when it finds a pattern in a string?",
+  "options": [
+    "A match object",
+    "The index of the first character of the first matched pattern",
+    "The number of occurrences of the pattern in the string",
+    "A list of all matching characters"
+  ],
+  "correct_answers": [
+    "A match object"
+  ],
+  "tags": [
+    "search"
+  ],
+  "hint": "It provides information about the matched pattern.",
+  "explanation": "The re.search() function returns a match object for the first location where the pattern matches. If there is no match, None is returned."
+  },
+  {
+    "id": 80,
+    "category": "Python String Operations",
+    "text": "What is the result of 'Python'.startswith('Py')?",
+    "options": [
+      "True",
+      "False",
+      "'Py'",
+      "2"
+    ],
+    "correct_answers": [
+      "True"
+    ],
+    "tags": [
+      "search"
+    ],
+    "hint": "Check if the string begins with the characters passed as an argument.",
+    "explanation": "The startswith() method returns True because 'Python' starts with 'Py'."
+  },
+  {
+    "id": 81,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the index of the first element in a Python list?",
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "2"
+    ],
+    "correct_answers": [
+      "0"
+    ],
+    "tags": [
+      "indexing"
+    ],
+    "hint": "Python uses zero-based indexing.",
+    "explanation": "In Python, the first element of a list or string has index 0."
+  },
+  {
+    "id": 82,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[3] if numbers = [10, 20, 30, 40]?",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "correct_answers": [
+      "40"
+    ],
+    "tags": [
+      "indexing"
+    ],
+    "hint": "Indexing starts at 0.",
+    "explanation": "Index 3 refers to the fourth element, which is 40."
+  },
+  {
+    "id": 83,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of text[2] if text = \"Python\"?",
+    "options": [
+      "P",
+      "y",
+      "t",
+      "h"
+    ],
+    "correct_answers": [
+      "t"
+    ],
+    "tags": [
+      "indexing"
+    ],
+    "hint": "The first character has index 0.",
+    "explanation": "The character at index 2 in \"Python\" is t."
+  },
+  {
+    "id": 84,
+    "category": "Python Indexing & Slicing",
+    "text": "What happens when you access an index that does not exist in a list?",
+    "options": [
+      "Python returns None",
+      "Python returns 0",
+      "Python raises an IndexError",
+      "Python creates a new element at that index"
+    ],
+    "correct_answers": [
+      "Python raises an IndexError"
+    ],
+    "tags": [
+      "indexing"
+    ],
+    "hint": "The requested position is outside the range of valid indexes.",
+    "explanation": "Accessing an invalid list index results in an IndexError."
+  },
+  {
+    "id": 85,
+    "category": "Python Indexing & Slicing",
+    "text": "What does a negative index of -1 access?",
+    "options": [
+      "The first element",
+      "The second element",
+      "The last element",
+      "The middle element"
+    ],
+    "correct_answers": [
+      "The last element"
+    ],
+    "tags": [
+      "negative-indexing"
+    ],
+    "hint": "Negative indexing starts counting from the end.",
+    "explanation": "An index of -1 accesses to the last element of a list or string."
+  },
+  {
+    "id": 86,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[-2] if numbers = [10, 20, 30, 40]?",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "correct_answers": [
+      "30"
+    ],
+    "tags": [
+      "negative-indexing"
+    ],
+    "hint": "Count two positions from the end of the list.",
+    "explanation": "The index -1 refers to 40, and -2 refers to 30."
+  },
+  {
+    "id": 87,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of text[-1] if text = \"Python\"?",
+    "options": [
+      "P",
+      "y",
+      "o",
+      "n"
+    ],
+    "correct_answers": [
+      "n"
+    ],
+    "tags": [
+      "negative-indexing"
+    ],
+    "hint": "Negative index -1 accesses the last character.",
+    "explanation": "The last character in \"Python\" is n."
+  },
+  {
+    "id": 88,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[-3] if numbers = [5, 10, 15, 20, 25]?",
+    "options": [
+      "5",
+      "10",
+      "15",
+      "20"
+    ],
+    "correct_answers": [
+      "15"
+    ],
+    "tags": [
+      "negative-indexing"
+    ],
+    "hint": "Start counting from the end using index -1.",
+    "explanation": "The index -1 refers to 25, -2 refers to 20, and -3 refers to 15."
+  },
+  {
+    "id": 89,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[1:4] if numbers = [10, 20, 30, 40, 50]?",
+    "options": [
+      "[10, 20, 30]",
+      "[20, 30, 40]",
+      "[20, 30, 40, 50]",
+      "[10, 20, 30, 40]"
+    ],
+    "correct_answers": [
+      "[20, 30, 40]"
+    ],
+    "tags": [
+      "slicing"
+    ],
+    "hint": "The start index is inclusive, but the end index is exclusive.",
+    "explanation": "The slice starts at index 1 and stops at index 3."
+  },
+  {
+    "id": 90,
+    "category": "Python Indexing & Slicing",
+    "text": "Is the ending index included in a Python slice?",
+    "options": [
+      "Yes, always",
+      "No, it is excluded",
+      "Only for strings",
+      "Only for lists"
+    ],
+    "correct_answers": [
+      "No, it is excluded"
+    ],
+    "tags": [
+      "slicing"
+    ],
+    "hint": "A slice stops before it reaches the ending index.",
+    "explanation": "The ending index is excluded. For example, numbers[1:4] includes indexes 1, 2, and 3."
+  },
+  {
+    "id": 91,
+    "category": "Python Indexing & Slicing",
+    "text": "What does numbers[:3] mean?",
+    "options": [
+      "Get the first three elements",
+      "Get the last three elements",
+      "Get only the third element",
+      "Get every third element"
+    ],
+    "correct_answers": [
+      "Get the first three elements"
+    ],
+    "tags": [
+      "slicing"
+    ],
+    "hint": "When the start is omitted, Python starts at index 0.",
+    "explanation": "numbers[:3] returns elements from the beginning up to, but not including, index 3."
+  },
+  {
+    "id": 92,
+    "category": "Python Indexing & Slicing",
+    "text": "What does numbers[2:] mean?",
+    "options": [
+      "Get the first two elements",
+      "Get all elements starting at index 2",
+      "Get only the last element",
+      "Get every second element"
+    ],
+    "correct_answers": [
+      "Get all elements starting at index 2"
+    ],
+    "tags": [
+      "slicing"
+    ],
+    "hint": "When the ending index is omitted, Python continues to the end.",
+    "explanation": "numbers[2:] returns all elements from index 2 through the end of the list."
+  },
+  {
+    "id": 93,
+    "category": "Python Indexing & Slicing",
+    "text": "What does the third value in a slice represent?",
+    "options": [
+      "The starting index",
+      "The ending index",
+      "The step",
+      "The list length"
+    ],
+    "correct_answers": [
+      "The step"
+    ],
+    "tags": [
+      "slice-step"
+    ],
+    "hint": "The format: [start:end:step].",
+    "explanation": "The third value shows the interval between chosen elements."
+  },
+  {
+    "id": 94,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[::2] if numbers = [1, 2, 3, 4, 5, 6]?",
+    "options": [
+      "[1, 3, 5]",
+      "[2, 4, 6]",
+      "[1, 2, 3]",
+      "[1, 3, 5, 6]"
+    ],
+    "correct_answers": [
+      "[1, 3, 5]"
+    ],
+    "tags": [
+      "slice-step"
+    ],
+    "hint": "A step of 2 selects every second element, starting at index 0.",
+    "explanation": "The slice selects elements at indexes 0, 2, and 4, producing [1, 3, 5]."
+  },
+  {
+    "id": 95,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of text[1:5:2] if text = \"Python\"?",
+    "options": [
+      "yh",
+      "yhn",
+      "yth",
+      "Pto"
+    ],
+    "correct_answers": [
+      "yh"
+    ],
+    "tags": [
+      "slice-step"
+    ],
+    "hint": "Start at index 1, stop before index 5, and choose every second element including the element at index 1.",
+    "explanation": "The slice selects characters at indexes 1 and 3: y and h."
+  },
+  {
+    "id": 96,
+    "category": "Python Indexing & Slicing",
+    "text": "What happens if you use a step of 3 in numbers[::3]?",
+    "options": [
+      "Every third element is selected",
+      "The length of the slice is limited to 3 elements",
+      "3 last elements are selected",
+      "Only the last element is selected"
+    ],
+    "correct_answers": [
+      "Every third element is selected"
+    ],
+    "tags": [
+      "slice-step"
+    ],
+    "hint": "The step shows the interval between selected elements.",
+    "explanation": "A step of 3 selects elements at indexes 0, 3, 6, and so on."
+  },
+  {
+    "id": 97,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[-3:] if numbers = [10, 20, 30, 40, 50]?",
+    "options": [
+      "[10, 20, 30]",
+      "[30, 40, 50]",
+      "[20, 30, 40]",
+      "[40, 50]"
+    ],
+    "correct_answers": [
+      "[30, 40, 50]"
+    ],
+    "tags": [
+      "negative-slicing"
+    ],
+    "hint": "A negative index counts from the end of the list.",
+    "explanation": "The index -3 starts at 30. The slice continues to the end of the list."
+  },
+  {
+    "id": 98,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[-4:-1] if numbers = [10, 20, 30, 40, 50]?",
+    "options": [
+      "[10, 20, 30]",
+      "[20, 30, 40]",
+      "[30, 40, 50]",
+      "[20, 30, 40, 50]"
+    ],
+    "correct_answers": [
+      "[20, 30, 40]"
+    ],
+    "tags": [
+      "negative-slicing"
+    ],
+    "hint": "The ending index is not included.",
+    "explanation": "The slice starts at 20 and stops before 50."
+  },
+  {
+    "id": 99,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of text[-4:-1] if text = \"Python\"?",
+    "options": [
+      "Pyt",
+      "yth",
+      "tho",
+      "hon"
+    ],
+    "correct_answers": [
+      "tho"
+    ],
+    "tags": [
+      "negative-slicing"
+    ],
+    "hint": "Negative indexes count from the end. The ending index is excluded.",
+    "explanation": "The slice starts at -4 (t) and stops before -1 (n), producing \"tho\"."
+  },
+  {
+    "id": 100,
+    "category": "Python Indexing & Slicing",
+    "text": "What is the output of numbers[::-1] if numbers = [1, 2, 3, 4]?",
+    "options": [
+      "[1, 2, 3, 4]",
+      "[4, 3, 2, 1]",
+      "[2, 3, 4]",
+      "[1, 3]"
+    ],
+    "correct_answers": [
+      "[4, 3, 2, 1]"
+    ],
+    "tags": [
+      "negative-slicing"
+    ],
+    "hint": "A step of -1 moves through the list backward.",
+    "explanation": "The slice reverses the list."
   }
 ]
