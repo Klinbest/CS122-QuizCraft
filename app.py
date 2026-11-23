@@ -19,7 +19,7 @@ class FlaskApp:
 
         self.app = Flask(__name__)
         self.app.secret_key = os.environ.get("QUIZ_SECRET_KEY", "local-quizcraft-demo")
-        self.questions = QuestionLoader(question_path).load_questions()
+        (self.questions, self.tags) = QuestionLoader(question_path).load_questions()
         self.history_manager = HistoryManager(history_path)
 
         # Each web address is connected to a Python method below.
@@ -31,11 +31,16 @@ class FlaskApp:
         self.app.add_url_rule("/history", view_func=self.history)
 
     def home(self):
-        return render_template("index.html")
+        return render_template("index.html", app=self)
 
     def begin_quiz(self):
         username = request.form.get("username", "Student").strip()[:40] or "Student"
-        first_questions = random.sample(self.questions, min(5, len(self.questions)))
+        tags = request.form.getlist("tags")
+        if len(tags) == 0:
+            filtered_questions = self.questions
+        else:
+            filtered_questions = [ q for q in self.questions if len(set(tags) & set(q.tags)) > 0 ]
+        first_questions = random.sample(filtered_questions, min(5, len(filtered_questions)))
         quiz = Quiz(first_questions, username)
         session["quiz"] = quiz.to_dict()
         session.pop("result", None)

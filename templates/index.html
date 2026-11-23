@@ -5,6 +5,12 @@
   <form action="/start" method="post">
     <label for="username">Your name (optional)</label>
     <input id="username" type="text" name="username" placeholder="Student" maxlength="40">
+    <label>Select tags (optional)</label>
+    <label class="choice">
+    {% for tag in app.tags %}
+    <span class="choice_small"><input type="checkbox" name="tags" value="{{ tag }}">{{ tag }}</span>
+    {% endfor %}
+    </label>
     <button type="submit">Start Quiz</button>
   </form>
 {% endblock %}

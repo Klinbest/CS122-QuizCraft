@@ -14,14 +14,18 @@ class QuestionLoader:
 
         questions = []
         used_ids = []
+        tags = []
         for row in data:
             try:
                 question = Question.from_dict(row)
             except (KeyError, TypeError, ValueError) as error:
                 raise InvalidQuestionError("Invalid question in JSON file") from error
+            for tag in question.tags:
+                if tag not in tags:
+                    tags.append(tag)
 
             if question.id in used_ids:
                 raise InvalidQuestionError("The question ID is repeated")
             used_ids.append(question.id)
             questions.append(question)
-        return questions
+        return (questions, tags)
