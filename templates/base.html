@@ -3,16 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuizCraft</title>
+  <title>{% block title %}QuizCraft{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header><a href="/">QuizCraft</a><nav><a href="/">Home</a> <a href="/history">History</a></nav></header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>Quiz<span class="accent">Craft</span></span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="{{ 'active' if request.path == '/' }}">Home</a>
+        <a href="/history" class="{{ 'active' if request.path == '/history' }}">History</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
+    {# Flash messages: app.py starts feedback with "Correct!" or "Not quite." #}
     {% with messages = get_flashed_messages() %}
-      {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+      {% for message in messages %}
+        {% if message.startswith('Correct') %}
+          <div class="message correct" role="status"><span class="icon">&#10003;</span><div>{{ message }}</div></div>
+        {% elif message.startswith('Not quite') %}
+          <div class="message incorrect" role="status"><span class="icon">&#10007;</span><div>{{ message }}</div></div>
+        {% else %}
+          <div class="message info" role="alert"><span class="icon">!</span><div>{{ message }}</div></div>
+        {% endif %}
+      {% endfor %}
     {% endwith %}
-    {% block content %}{% endblock %}
+
+    <div class="card">
+      {% block content %}{% endblock %}
+    </div>
   </main>
+
+  <footer class="site-footer">QuizCraft &middot; CS122 Python Quiz Practice</footer>
 </body>
 </html>

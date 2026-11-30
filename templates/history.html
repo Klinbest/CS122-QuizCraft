@@ -1,15 +1,47 @@
 {% extends "base.html" %}
+{% block title %}History &middot; QuizCraft{% endblock %}
 {% block content %}
+  <p class="eyebrow">Your progress</p>
   <h1>Quiz History</h1>
+
   {% if results %}
-    <table>
-      <tr><th>Name</th><th>Score</th><th>Percent</th><th>Date</th></tr>
-      {% for result in results %}
-      <tr><td>{{ result.username }}</td><td>{{ result.score }}/{{ result.total }}</td>
-          <td>{{ result.percentage() }}%</td><td>{{ result.time }}</td></tr>
-      {% endfor %}
-    </table>
+    {# Work out simple stats in the template so app.py does not need to change. #}
+    {% set stats = namespace(best=0, total_pct=0) %}
+    {% for result in results %}
+      {% set p = result.percentage() %}
+      {% set stats.total_pct = stats.total_pct + p %}
+      {% if p > stats.best %}{% set stats.best = p %}{% endif %}
+    {% endfor %}
+
+    <div class="stats">
+      <div class="stat"><div class="value">{{ results | length }}</div><div class="name">Attempts</div></div>
+      <div class="stat"><div class="value">{{ (stats.total_pct / (results | length)) | round | int }}%</div><div class="name">Average</div></div>
+      <div class="stat"><div class="value">{{ stats.best }}%</div><div class="name">Best</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Score</th><th>Percent</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for result in results %}
+            {% set p = result.percentage() %}
+            <tr>
+              <td class="name-cell">{{ result.username }}</td>
+              <td>{{ result.score }}/{{ result.total }}</td>
+              <td><span class="badge {{ 'high' if p >= 80 else ('mid' if p >= 50 else 'low') }}">{{ p }}%</span></td>
+              <td class="small">{{ result.time }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   {% else %}
-    <p>No quiz results yet.</p>
+    <div class="empty-state">
+      <div class="big" aria-hidden="true">&#128221;</div>
+      <p class="lead">No quiz results yet. Take a quiz to see your scores here.</p>
+      <a class="link-button" href="/">Start a Quiz</a>
+    </div>
   {% endif %}
 {% endblock %}

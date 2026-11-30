@@ -1,16 +1,32 @@
 {% extends "base.html" %}
 {% block content %}
+  <p class="eyebrow">CS122 Practice</p>
   <h1>Python Quiz Practice</h1>
-  <p>Answer five Python questions. If you miss a topic, you may get extra practice questions on that topic.</p>
+  <p class="lead">Answer up to five Python questions. Pick the topics you want to study, or leave them blank for a mix. If you miss a topic, you may get extra practice questions on it.</p>
+
+  <ul class="feature-list">
+    <li><strong>5</strong>starting questions (or fewer)</li>
+    <li><strong>+2</strong>practice per missed topic</li>
+    <li><strong>10</strong>questions at most</li>
+  </ul>
+
   <form action="/start" method="post">
-    <label for="username">Your name (optional)</label>
-    <input id="username" type="text" name="username" placeholder="Student" maxlength="40">
-    <label>Select tags (optional)</label>
-    <label class="choice">
-    {% for tag in app.tags %}
-    <span class="choice_small"><input type="checkbox" name="tags" value="{{ tag }}">{{ tag }}</span>
-    {% endfor %}
-    </label>
-    <button type="submit">Start Quiz</button>
+    <label class="field-label" for="username">Your name (optional)</label>
+    <input id="username" type="text" name="username" placeholder="Student" maxlength="40" autocomplete="off">
+
+    <fieldset class="tag-picker">
+      <legend class="field-label">Choose topics (optional)</legend>
+      <p class="small">Leave all topics unselected to get questions from every topic.</p>
+      <div class="tag-options">
+        {% for tag in tags %}
+          <label class="tag-option">
+            <input type="checkbox" name="tags" value="{{ tag }}">
+            <span>{{ tag }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <button type="submit">Start Quiz &rarr;</button>
   </form>
 {% endblock %}

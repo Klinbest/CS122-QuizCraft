@@ -20,6 +20,7 @@ class FlaskApp:
         self.app = Flask(__name__)
         self.app.secret_key = os.environ.get("QUIZ_SECRET_KEY", "local-quizcraft-demo")
         (self.questions, self.tags) = QuestionLoader(question_path).load_questions()
+        (self.questions, self.tags) = QuestionLoader(question_path).load_questions()
         self.history_manager = HistoryManager(history_path)
 
         # Each web address is connected to a Python method below.
@@ -31,18 +32,28 @@ class FlaskApp:
         self.app.add_url_rule("/history", view_func=self.history)
 
     def home(self):
-        return render_template("index.html", app=self)
+        return render_template("index.html", tags=self.tags)
+
+    def questions_for_tags(self, tags):
+        # No tags chosen means every question can be used.
+        if not tags:
+            return self.questions
+        return [q for q in self.questions if set(tags) & set(q.tags)]
 
     def begin_quiz(self):
         username = request.form.get("username", "Student").strip()[:40] or "Student"
-        tags = request.form.getlist("tags")
-        if len(tags) == 0:
-            filtered_questions = self.questions
-        else:
-            filtered_questions = [ q for q in self.questions if len(set(tags) & set(q.tags)) > 0 ]
+
+        # Only keep tags that really exist in the question bank.
+        tags = [tag for tag in request.form.getlist("tags") if tag in self.tags]
+        filtered_questions = self.questions_for_tags(tags)
+        if not filtered_questions:
+            flash("No questions match those topics. Please choose different topics.")
+            return redirect(url_for("home"))
+
         first_questions = random.sample(filtered_questions, min(5, len(filtered_questions)))
         quiz = Quiz(first_questions, username)
         session["quiz"] = quiz.to_dict()
+        session["tags"] = tags
         session.pop("result", None)
         return redirect(url_for("quiz_page"))
 
@@ -77,9 +88,10 @@ class FlaskApp:
             right_answers = ", ".join(question.correct_answers)
             flash("Not quite. Correct answer: " + right_answers + ". " + question.explanation)
 
-        # Add follow-up questions once the first five have been answered.
+        # Add follow-up questions once the first questions have been answered.
+        # Practice questions stay inside the topics the student picked.
         if quiz.current == quiz.start_count:
-            quiz.add_practice_questions(self.questions)
+            quiz.add_practice_questions(self.questions_for_tags(session.get("tags", [])))
 
         session["quiz"] = quiz.to_dict()
         if quiz.is_finished():
@@ -87,6 +99,7 @@ class FlaskApp:
             self.history_manager.save(result)
             session["result"] = result.to_dict()
             session.pop("quiz", None)
+            session.pop("tags", None)
             return redirect(url_for("results"))
         return redirect(url_for("quiz_page"))
 

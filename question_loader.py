@@ -15,11 +15,15 @@ class QuestionLoader:
         questions = []
         used_ids = []
         tags = []
+        tags = []
         for row in data:
             try:
                 question = Question.from_dict(row)
             except (KeyError, TypeError, ValueError) as error:
                 raise InvalidQuestionError("Invalid question in JSON file") from error
+            for tag in question.tags:
+                if tag not in tags:
+                    tags.append(tag)
             for tag in question.tags:
                 if tag not in tags:
                     tags.append(tag)

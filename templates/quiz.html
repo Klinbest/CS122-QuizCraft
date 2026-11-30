@@ -1,22 +1,54 @@
 {% extends "base.html" %}
+{% block title %}Question {{ quiz.current + 1 }} &middot; QuizCraft{% endblock %}
 {% block content %}
-  <p class="small">Question {{ quiz.current + 1 }} of {{ quiz.total_question() }}</p>
-  <h2>{{ question.text }}</h2>
-  <p class="small">Topic tags: {{ question.tags | join(', ') }}</p>
+  {% set total = quiz.total_question() %}
+  {% set percent_done = (quiz.current / total * 100) | round | int %}
+
+  <div class="quiz-top">
+    <p class="small">Question {{ quiz.current + 1 }} of {{ total }}</p>
+    <span class="score-pill">Score: {{ quiz.score }}</span>
+  </div>
+  <div class="progress" role="progressbar" aria-valuenow="{{ percent_done }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ percent_done }}%"></div>
+  </div>
+
+  <h2 class="question-text">{{ question.text }}</h2>
+  <div class="tags">
+    {% for tag in question.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+    {% if quiz.current >= quiz.start_count %}<span class="tag practice">practice question</span>{% endif %}
+  </div>
+
   <form action="/submit" method="post">
+    {% set letters = "ABCDEFGH" %}
     {% if question.correct_answers | length > 1 %}
-      <p><strong>Select all correct answers.</strong></p>
+      <p class="instruction">Select all correct answers.</p>
       {% for option in question.options %}
-        <label class="choice"><input type="checkbox" name="answers" value="{{ option }}"> {{ option }}</label>
+        <label class="choice">
+          <input type="checkbox" name="answers" value="{{ option }}">
+          <span class="letter">{{ letters[loop.index0] }}</span>
+          <span class="option-text">{{ option }}</span>
+        </label>
       {% endfor %}
     {% else %}
       {% for option in question.options %}
-        <label class="choice"><input type="radio" name="answers" value="{{ option }}"> {{ option }}</label>
+        <label class="choice">
+          <input type="radio" name="answers" value="{{ option }}" required>
+          <span class="letter">{{ letters[loop.index0] }}</span>
+          <span class="option-text">{{ option }}</span>
+        </label>
       {% endfor %}
     {% endif %}
-    <button type="submit">Submit Answer</button>
+
+    <div class="quiz-actions">
+      <span class="small">{{ question.category }}</span>
+      <button type="submit">Submit Answer</button>
+    </div>
   </form>
+
   {% if question.hint %}
-    <details><summary>Show hint</summary><p>{{ question.hint }}</p></details>
+    <details class="hint">
+      <summary>Show hint</summary>
+      <p>{{ question.hint }}</p>
+    </details>
   {% endif %}
 {% endblock %}
