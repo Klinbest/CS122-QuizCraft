@@ -9,6 +9,7 @@ from flask import Flask, flash, redirect, render_template, request, session, url
 from models import Quiz, QuizResult
 from question_loader import QuestionLoader
 from user_database import UserDatabase
+from progress import score_graph
 
 
 class FlaskApp:
@@ -132,7 +133,7 @@ class FlaskApp:
         session["quiz"] = quiz.to_dict()
         if quiz.is_finished():
             result = QuizResult(quiz.score, quiz.total_question(), quiz.username)
-            self.history_manager.save(result, session["user_id"])
+            self.history_manager.save(result, session["user_id"], quiz)
             session["result"] = result.to_dict()
             session.pop("quiz", None)
             session.pop("tags", None)
@@ -149,7 +150,11 @@ class FlaskApp:
         if "user_id" not in session:
             return redirect(url_for("home"))
         saved_results = self.history_manager.load(session["user_id"])
-        return render_template("history.html", results=saved_results)
+        topics = self.history_manager.topic_stats(session["user_id"])
+        weak_topics = [topic for topic in topics if topic["missed"] > 0][:5]
+        return render_template("history.html", results=saved_results,
+                               graph=score_graph(saved_results),
+                               weak_topics=weak_topics, has_topics=bool(topics))
 
 
 website = FlaskApp()

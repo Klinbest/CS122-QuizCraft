@@ -45,11 +45,20 @@ python app.py
 
 * Choose New User and enter a unique username, or choose Returning User and enter an existing username.
 * Usernames are matched without regard to uppercase or lowercase letters.
-* SQLite creates the local `data/quizcraft.db` file automatically. Python includes SQLite, so no additional packages are required.
+* SQLite creates the local `data/quizcraft.db` file automatically. Python includes SQLite; Matplotlib is installed from `requirements.txt` for the progress graph.
 * Each user sees their own completed quizzes, average score, and best score. Switch User returns to the welcome page.
 * If `data/quiz_history.json` exists, its scores and usernames are imported once into a new database. The JSON file is not deleted.
 * Returning users can take more quizzes. An unfinished quiz can be continued while the same browser session is active, but switching users clears that unfinished quiz.
 * This is a classroom profile lookup, not secure authentication. Anyone who knows a username can open that profile. Do not expose it publicly without proper authentication.
+
+## Progress analytics
+
+* History displays a Matplotlib line graph of the latest 30 quiz scores in attempt order.
+* The weakest topics table ranks up to five missed topics by lowest accuracy (correct answers divided by attempted questions for that tag).
+* A question with multiple tags counts once for each tag. Starting and extra practice questions both count.
+* Topic results are saved in SQLite when a quiz is completed. The new table is created automatically in existing databases; past scores remain intact.
+* Older quiz results have no topic details and are included only in the score graph and score history.
+* Each user sees only their own profile's score and topic data.
 
 ## Quiz rules
 

@@ -25,6 +25,13 @@ class UserDatabase:
                 category TEXT NOT NULL,
                 time TEXT NOT NULL
             )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS topic_results (
+                result_id INTEGER NOT NULL REFERENCES quiz_results(id),
+                tag TEXT NOT NULL,
+                attempted INTEGER NOT NULL,
+                missed INTEGER NOT NULL,
+                PRIMARY KEY (result_id, tag)
+            )""")
             # Import the old JSON history only once, if it exists.
             if db.execute("PRAGMA user_version").fetchone()[0] == 0:
                 if old_history_path and Path(old_history_path).exists():
@@ -70,13 +77,41 @@ class UserDatabase:
             return dict(row) if row else None
 
     def insert_result(self, db, user_id, result):
-        db.execute("""INSERT INTO quiz_results (user_id, score, total, category, time)
+        cursor = db.execute("""INSERT INTO quiz_results (user_id, score, total, category, time)
                       VALUES (?, ?, ?, ?, ?)""",
                    (user_id, result.score, result.total, result.category, result.time))
 
-    def save(self, result, user_id):
+        return cursor.lastrowid
+
+    def save(self, result, user_id, quiz=None):
         with self.connect() as db:
-            self.insert_result(db, user_id, result)
+            result_id = self.insert_result(db, user_id, result)
+            if quiz is not None:
+                # Count every answered question under each of its tags.
+                attempts = {}
+                for question in quiz.questions[:quiz.current]:
+                    for tag in set(question.tags):
+                        attempts[tag] = attempts.get(tag, 0) + 1
+                for tag, attempted in attempts.items():
+                    missed = quiz.wrong_tags.get(tag, 0)
+                    db.execute("""INSERT INTO topic_results
+                        (result_id, tag, attempted, missed) VALUES (?, ?, ?, ?)""",
+                        (result_id, tag, attempted, missed))
+
+    def topic_stats(self, user_id):
+        with self.connect() as db:
+            rows = db.execute("""SELECT t.tag, SUM(t.attempted) AS attempted,
+                    SUM(t.missed) AS missed
+                FROM topic_results t JOIN quiz_results r ON t.result_id = r.id
+                WHERE r.user_id = ? GROUP BY t.tag""", (user_id,)).fetchall()
+
+        topics = []
+        for row in rows:
+            topic = dict(row)
+            topic["accuracy"] = 100 * (topic["attempted"] - topic["missed"]) / topic["attempted"]
+            topics.append(topic)
+        # Lowest accuracy first; break ties using the larger sample size.
+        return sorted(topics, key=lambda t: (t["accuracy"], -t["attempted"], t["tag"]))
 
     def load(self, user_id):
         with self.connect() as db:

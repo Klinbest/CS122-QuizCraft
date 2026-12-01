@@ -20,6 +20,44 @@
       <div class="stat"><div class="value">{{ stats.best }}%</div><div class="name">Best</div></div>
     </div>
 
+    <section style="margin: 24px 0;">
+      <h2>Score Improvement</h2>
+      <p class="small">Your most recent 30 quiz scores, from oldest to newest.</p>
+      {% if graph %}
+        <img src="data:image/png;base64,{{ graph }}" alt="Quiz score percentages by attempt" style="width: 100%; height: auto;">
+      {% endif %}
+    </section>
+
+    <section style="margin: 24px 0;">
+      <h2>Weakest Topics</h2>
+      <p class="small">Up to five topics with the lowest accuracy. Questions can count toward more than one topic.</p>
+      {% if weak_topics %}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Missed</th><th>Attempted</th><th>Accuracy</th></tr></thead>
+            <tbody>
+              {% for topic in weak_topics %}
+                <tr>
+                  <td>{{ topic.tag }}</td>
+                  <td>{{ topic.missed }}</td>
+                  <td>{{ topic.attempted }}</td>
+                  <td>{{ topic.accuracy | round(1) }}%</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p>Practice these topics by selecting their tags on the home page.</p>
+        <a class="link-button" href="/">Practice Topics</a>
+      {% elif has_topics %}
+        <p>No missed topics in your tracked quizzes so far.</p>
+      {% else %}
+        <p>Complete a new quiz to see your weakest topics.</p>
+      {% endif %}
+      <p class="small">Topic statistics include only quizzes completed after this feature was added.</p>
+    </section>
+
+    <h2>Past Quizzes</h2>
     <div class="table-wrap">
       <table>
         <thead>
