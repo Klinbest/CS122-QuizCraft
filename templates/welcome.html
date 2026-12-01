@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <p class="eyebrow">CS122 Practice</p>
+  <h1>Welcome to QuizCraft</h1>
+  <p class="lead">Create a username or return to your existing profile to keep track of your quiz scores.</p>
+  <form action="{{ url_for('select_user') }}" method="post">
+    <label class="field-label" for="username">Username</label>
+    <input id="username" type="text" name="username" placeholder="Enter your username" maxlength="40" required autocomplete="username">
+    <div class="quiz-actions">
+      <button type="submit" name="action" value="new">New User</button>
+      <button type="submit" name="action" value="returning" class="secondary">Returning User</button>
+    </div>
+  </form>
+  <p class="small">Classroom demo: usernames identify profiles. No passwords are required.</p>
+{% endblock %}

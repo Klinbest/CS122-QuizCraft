@@ -2,6 +2,10 @@
 {% block content %}
   <p class="eyebrow">CS122 Practice</p>
   <h1>Python Quiz Practice</h1>
+  <p>Welcome, <strong>{{ session.username }}</strong>!</p>
+  {% if session.get("quiz") %}
+    <p><a class="link-button secondary" href="{{ url_for('quiz_page') }}">Continue Current Quiz</a></p>
+  {% endif %}
   <p class="lead">Answer up to five Python questions. Pick the topics you want to study, or leave them blank for a mix. If you miss a topic, you may get extra practice questions on it.</p>
 
   <ul class="feature-list">
@@ -11,9 +15,6 @@
   </ul>
 
   <form action="/start" method="post">
-    <label class="field-label" for="username">Your name (optional)</label>
-    <input id="username" type="text" name="username" placeholder="Student" maxlength="40" autocomplete="off">
-
     <fieldset class="tag-picker">
       <legend class="field-label">Choose topics (optional)</legend>
       <p class="small">Leave all topics unselected to get questions from every topic.</p>

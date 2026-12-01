@@ -10,10 +10,11 @@ class FlaskTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         question_file = Path(__file__).resolve().parents[1] / "data" / "questions.json"
-        history_file = Path(self.temp_dir.name) / "history.json"
+        history_file = Path(self.temp_dir.name) / "history.db"
         self.site = FlaskApp(question_file, history_file)
         self.site.app.testing = True
         self.client = self.site.app.test_client()
+        self.client.post("/user", data={"username": "Tester", "action": "new"})
 
     def tearDown(self):
         self.temp_dir.cleanup()

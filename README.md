@@ -19,6 +19,15 @@ Run the tests:
 python -m unittest discover -s tests -v
 ```
 
+## Run it on Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
+```
+
 ## What the classes do
 
 | File | Class | Job |
@@ -28,17 +37,28 @@ python -m unittest discover -s tests -v
 | `models.py` | `QuizResult` | Stores the final score and name. |
 | `models.py` | `InvalidQuestionError` | Lets us show a clear error for bad question data. |
 | `question_loader.py` | `QuestionLoader` | Reads questions from a JSON file. |
-| `history_manager.py` | `HistoryManager` | Saves and loads quiz results in a JSON file. |
+| `user_database.py` | `UserDatabase` | Creates and finds users, and saves and loads their quiz results in SQLite. |
+| `history_manager.py` | `HistoryManager` | Original JSON history implementation, retained for reference. |
 | `app.py` | `FlaskApp` | Connects website URLs to Python methods. |
+
+## User profiles and history
+
+* Choose New User and enter a unique username, or choose Returning User and enter an existing username.
+* Usernames are matched without regard to uppercase or lowercase letters.
+* SQLite creates the local `data/quizcraft.db` file automatically. Python includes SQLite, so no additional packages are required.
+* Each user sees their own completed quizzes, average score, and best score. Switch User returns to the welcome page.
+* If `data/quiz_history.json` exists, its scores and usernames are imported once into a new database. The JSON file is not deleted.
+* Returning users can take more quizzes. An unfinished quiz can be continued while the same browser session is active, but switching users clears that unfinished quiz.
+* This is a classroom profile lookup, not secure authentication. Anyone who knows a username can open that profile. Do not expose it publicly without proper authentication.
 
 ## Quiz rules
 
-* No topic-selection page. The quiz uses the Python question dataset.
-* Start with five random questions.
+* Topic selection is optional. If no topics are selected, the quiz uses the full question dataset.
+* Start with up to five random questions from the available question pool.
 * When a student gets a question wrong, record its tags.
-* After five questions, add up to two unused questions for each missed tag.
+* After the starting questions, add up to two unused questions for each missed tag. Practice stays within the selected topics, if any.
 * Stop after ten total questions at most. The program may stop sooner if it runs out of matching tags.
-* Save the final score to `data/quiz_history.json`.
+* Save the final score to the signed-in user in `data/quizcraft.db`.
 
 The original CSV files from the Python Q&A dataset are not used directly because they contain long written answers, not ready-made multiple-choice choices. Alexandra can work on reviewing or replacing the small JSON question bank later.
 

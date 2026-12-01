@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# QuizCraft local data
+data/quiz_history.json
+data/Questions.csv
+data/Answers.csv
+data/Tags.csv
+
+# Local SQLite user profiles and quiz scores
+data/quizcraft.db*

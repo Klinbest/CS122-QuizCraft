@@ -95,7 +95,7 @@ class Quiz:
 
     def add_practice_questions(self, question_bank):
         # After the first five questions, give more practice on missed topics.
-        if self.extra_added:
+        if self.extra_added or self.current < self.start_count:
             return
         self.extra_added = True
 

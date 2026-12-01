@@ -3,6 +3,7 @@
 {% block content %}
   <p class="eyebrow">Your progress</p>
   <h1>Quiz History</h1>
+  <p class="lead">Past quizzes for {{ session.username }}.</p>
 
   {% if results %}
     {# Work out simple stats in the template so app.py does not need to change. #}
